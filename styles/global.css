@@ -67,6 +67,7 @@ header {
     display: flex;
     align-items: center;
     gap: 60px;
+    min-width: 0;
 }
 
 .search {
@@ -74,6 +75,7 @@ header {
     right: 112px;
 
     width: 600px;
+    min-width: 0;
     height: 65px;
 
     background: #fff;
@@ -94,6 +96,7 @@ header {
 
 .search-input {
     flex: 1;
+    min-width: 0;
     border: none;
     outline: none;
 
@@ -168,7 +171,6 @@ header {
 /* ------------------HERO------------------------- */
 #hero {
     min-height: 310px;
-    max-height: 310px;
 
     background-image:
         linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)),
@@ -460,6 +462,13 @@ header {
 
     #sidebar-btn {
         scale: 0.75;
+    }
+
+    /* cards shrink to fit narrow phones instead of overflowing */
+    .recipe-box {
+        min-width: 0;
+        width: 100%;
+        max-width: 300px;
     }
 
     /* hero + label-text responsive */

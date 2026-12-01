@@ -28,9 +28,9 @@
 
 /* -----------------CATEGORIES---------------------- */
 #categories {
-    width: 100vw;
-    height: 200px;
-    max-height: 200px;
+    width: 100%;
+    height: auto;
+    min-height: 200px;
 
     display: flex;
     flex-direction: column;
@@ -43,8 +43,9 @@
     justify-content: center;
     align-items: center;
     gap: 3vw;
-    
-    height: 100%;
+
+    flex: 1;
+    min-height: 0;
 }
 
 .category-box {
@@ -74,9 +75,9 @@
 
 /* -----------------RECIPIES---------------------- */
 #recipe-gallery{
-    width: 100vw;
-    height: 200px;
-    max-height: 200px;
+    width: 100%;
+    height: auto;
+    min-height: 200px;
 
     display: flex;
     flex-direction: column;
@@ -89,8 +90,10 @@
     justify-content: center;
     align-items: center;
     gap: 3vw;
-    
-    height: 100%;
+
+    flex: 1;
+    min-height: 0;
+    padding-bottom: 40px;
 }
 
 
@@ -148,5 +151,65 @@
 
     .label-text h2 {
         font-size: 16px;
+    }
+}
+
+
+/* -----------------DESKTOP: FIT WHOLE PAGE IN VIEWPORT---------------------- */
+/* On desktop screens the home page is a 100vh flex column, so header, hero,
+   categories and recipe gallery are all visible without scrolling.
+   Tablets/phones (<=1200px) keep the normal scrolling layout above. */
+@media (min-width: 1201px) {
+    body.home {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    body.home header {
+        flex: 0 0 105px;
+    }
+
+    /* hero gets ~30% of the height; text scales with viewport height */
+    body.home #hero {
+        flex: 0 1 30%;
+        min-height: 0;
+        padding: 2vh 100px;
+        gap: 1.5vh;
+    }
+    body.home #hero h1 {
+        font-size: min(104px, 9vh);
+    }
+    body.home #hero p {
+        font-size: min(25px, 2.8vh);
+    }
+
+    /* categories keep their natural height; boxes shrink on short/narrow desktops */
+    body.home #categories {
+        flex: 0 1 auto;
+        min-height: 0;
+    }
+    body.home .category-box {
+        width: min(130px, 9.8vw);
+        height: min(130px, 13vh);
+        min-width: 0;
+        max-width: none;
+    }
+
+    /* gallery takes all remaining space; cards fill it, capped at their normal size */
+    body.home #recipe-gallery {
+        flex: 1 1 0;
+        min-height: 0;
+    }
+    body.home #recipe-gallery-container {
+        padding-bottom: min(40px, 4vh);
+    }
+    body.home .recipe-box {
+        height: 100%;
+        max-height: 250px;
+        min-height: 120px;
+        width: min(300px, 22vw);
+        min-width: 0;
+        max-width: none;
     }
 }
