@@ -170,18 +170,18 @@
         flex: 0 0 105px;
     }
 
-    /* hero gets ~30% of the height; text scales with viewport height */
+    /* hero gets ~36% of the height; text scales with viewport height */
     body.home #hero {
-        flex: 0 1 30%;
+        flex: 0 1 36%;
         min-height: 0;
-        padding: 2vh 100px;
-        gap: 1.5vh;
+        padding: 2.5vh 100px;
+        gap: 2vh;
     }
     body.home #hero h1 {
-        font-size: min(104px, 9vh);
+        font-size: min(104px, 10.5vh);
     }
     body.home #hero p {
-        font-size: min(25px, 2.8vh);
+        font-size: min(25px, 3vh);
     }
 
     /* categories keep their natural height; boxes shrink on short/narrow desktops */
@@ -202,7 +202,7 @@
         min-height: 0;
     }
     body.home #recipe-gallery-container {
-        padding-bottom: min(40px, 4vh);
+        padding-bottom: min(20px, 2vh);
     }
     body.home .recipe-box {
         height: 100%;
