@@ -1,4 +1,4 @@
-// This JS file handle global Javascript function (have the same function in all pages)
+// Global JavaScript shared by every page: sidebar toggle + recipe card navigation
 
 const sidebar = document.getElementById("sidebar");
 const sidebarBtn = document.getElementById("sidebar-btn");
@@ -16,7 +16,7 @@ sidebarBtn.addEventListener("click", (e) => {
     setSidebar(!sidebar.classList.contains("open"));
 });
 
-// close button inside the sidebar panel (not every page has one)
+// close button inside the sidebar panel
 sidebarClose?.addEventListener("click", (e) => {
     e.stopPropagation();
     setSidebar(false);
@@ -86,6 +86,3 @@ document.querySelectorAll(".recipe-box").forEach(box => {
     box.setAttribute("tabindex", "0");
     box.setAttribute("role", "link");
 });
-
-
-
