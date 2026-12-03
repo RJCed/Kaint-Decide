@@ -2,7 +2,7 @@
 
 Hungry but can't pick what to cook? **Kain't Decide?** is a recipe website that helps you discover easy, delicious meals for whatever you're craving — no more endless scrolling through recipe blogs.
 
-👉 **[Visit the website here](https://rjced.github.io/Kaint-Decide/)** 👈
+👉 **[Visit the website](https://rjced.github.io/Kaint-Decide/)** 👈
 
 ## What you can do
 
@@ -10,6 +10,7 @@ Hungry but can't pick what to cook? **Kain't Decide?** is a recipe website that 
 - 📂 **Browse** recipes organized by category
 - 🔖 **Bookmark** your favorite recipes to revisit later
 - 📱 Enjoy a clean, mobile-friendly experience
+- 🔓 Free, no login & no ads
 
 ## About
 
