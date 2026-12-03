@@ -2,21 +2,55 @@
 
 const sidebar = document.getElementById("sidebar");
 const sidebarBtn = document.getElementById("sidebar-btn");
+const sidebarClose = document.getElementById("sidebar-close");
+
+function setSidebar(open) {
+    sidebar.classList.toggle("open", open);
+    sidebarBtn.setAttribute("aria-expanded", String(open));
+    sidebarBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
 
 // toggle the sidebar open/closed when the button is clicked
 sidebarBtn.addEventListener("click", (e) => {
     e.stopPropagation();
-    sidebar.classList.toggle("open");
+    setSidebar(!sidebar.classList.contains("open"));
+});
+
+// close button inside the sidebar panel (not every page has one)
+sidebarClose?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setSidebar(false);
 });
 
 // close sidebar when clicking outside of it
 document.addEventListener("click", (e) => {
     if (sidebar.classList.contains("open") &&
         !sidebar.contains(e.target) &&
-        e.target !== sidebarBtn) {
-        sidebar.classList.remove("open");
+        !sidebarBtn.contains(e.target)) {
+        setSidebar(false);
     }
 });
+
+// close sidebar with the Escape key
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setSidebar(false);
+});
+
+// close the sidebar after picking a destination
+sidebar.addEventListener("click", (e) => {
+    if (e.target.closest("#sidebarLinks a")) setSidebar(false);
+});
+
+// mark the sidebar link for the current page as active
+(function markActiveLink() {
+    const current = location.pathname.split("/").pop() || "index.html";
+    document.querySelectorAll("#sidebarLinks a").forEach((a) => {
+        const href = a.getAttribute("href");
+        if (href === current || (current === "" && href === "index.html")) {
+            a.classList.add("active");
+        }
+    });
+})();
 
 
 /* ---------------- RECIPE CARD NAVIGATION ---------------- */

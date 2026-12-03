@@ -14,6 +14,17 @@
 <body>
     <!-- SIDEBAR -->
     <div id="sidebar">
+        <div class="sidebar-head">
+            <button id="sidebar-close" type="button" aria-label="Close menu">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                </svg>
+            </button>
+            <div class="sidebar-brand">
+                <img src="./images/icon.svg" alt="Kain't Decide logo">
+                <span>Kain't Decide</span>
+            </div>
+        </div>
         <ul id="sidebarLinks">
             <li id="home"><a href="index.html">Home</a></li>
             <li id="categoryBtn"><a href="categories.html">Categories</a></li>
@@ -21,6 +32,7 @@
             <li id="about"><a href="about.html">About</a></li>
             <li id="contacts"><a href="contact.html">Contact</a></li>
         </ul>
+        <p class="sidebar-foot">What are you craving today?</p>
     </div>
 
     <!-- HEADER -->
@@ -42,7 +54,11 @@
                     placeholder="Search for cuisines and dishes"
                 >
             </form>
-            <img class="vector" id="sidebar-btn" src="./images/sidebar.svg" alt="sidebar-button">
+            <button id="sidebar-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+                <svg viewBox="0 0 44 44" aria-hidden="true">
+                    <path d="M8 13h28M8 22h28M8 31h28" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                </svg>
+            </button>
         </div>
     </header>
 
