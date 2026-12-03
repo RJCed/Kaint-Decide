@@ -130,10 +130,6 @@
 
 
 /* -----------------DESKTOP: FIT WHOLE PAGE IN VIEWPORT---------------------- */
-/* On desktop/laptop screens the about page is a 100vh flex column, so header,
-   hero and the why-choose grid are all visible without scrolling at any
-   laptop size (1280x720 up to 1920x1080+). Everything scales with vh/vw.
-   Tablets/phones (<=1200px) keep the normal scrolling layout above. */
 @media (min-width: 1201px) {
     body.about {
         height: 100vh;
