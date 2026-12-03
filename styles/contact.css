@@ -134,6 +134,10 @@
     animation: c-pop 0.3s ease;
 }
 
+.c-success[hidden] {
+    display: none;
+}
+
 .c-success svg {
     flex: none;
     width: 28px;
