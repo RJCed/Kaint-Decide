@@ -172,6 +172,12 @@ function renderRecipe(meal) {
             </section>
 
             ${videoHtml}
+
+            ${meal.strSource
+                ? `<p class="recipe-detail__source">
+                    Source: <a class="source-link" href="${escapeHtml(meal.strSource)}" target="_blank" rel="noopener noreferrer">${escapeHtml(meal.strSource)}</a>
+                </p>`
+                : ""}
         </article>
     `;
 

@@ -239,6 +239,29 @@
     color: #D97852;
 }
 
+/* ------------------SOURCE---------------------- */
+.recipe-detail__source {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-top: 14px;
+    border-top: 2px solid #E49667; /* same separator as the panel titles */
+
+    font-family: "Darumadrop One", sans-serif;
+    font-size: 16px;
+    color: #A45627;
+}
+
+.source-link {
+    color: #D97852;
+    text-decoration: none;
+    overflow-wrap: anywhere; /* long URLs wrap instead of overflowing */
+}
+
+.source-link:hover {
+    color: #A94F24;
+    text-decoration: underline;
+}
+
 /* ------------------STATES---------------------- */
 .loading,
 .error,
@@ -342,6 +365,12 @@
     .recipe-detail__video {
         grid-column: 1;
         grid-row: 5;
+    }
+
+    .recipe-detail__source {
+        grid-column: 1;
+        grid-row: 6;
+        font-size: 14px;
     }
 
     .recipe-detail__title {
