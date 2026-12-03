@@ -127,3 +127,91 @@
         max-width: 320px;
     }
 }
+
+
+/* -----------------DESKTOP: FIT WHOLE PAGE IN VIEWPORT---------------------- */
+/* On desktop/laptop screens the about page is a 100vh flex column, so header,
+   hero and the why-choose grid are all visible without scrolling at any
+   laptop size (1280x720 up to 1920x1080+). Everything scales with vh/vw.
+   Tablets/phones (<=1200px) keep the normal scrolling layout above. */
+@media (min-width: 1201px) {
+    body.about {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    /* header shrinks on shorter laptops so more room goes to content */
+    body.about header {
+        flex: 0 0 clamp(80px, 12vh, 105px);
+    }
+    body.about #header-left h1 {
+        font-size: min(55px, 6.5vh);
+    }
+    body.about .search {
+        height: min(65px, 8vh);
+    }
+    body.about .search-input {
+        font-size: min(24px, 2.8vh);
+    }
+    body.about #sidebar-btn {
+        width: min(56px, 6.5vh);
+        height: min(56px, 6.5vh);
+    }
+
+    /* hero takes ~33% of viewport height — big and prominent */
+    body.about #hero {
+        flex: 0 0 33vh;
+        min-height: 0;
+        padding: 2vh 5vw;
+        gap: 1.5vh;
+        justify-content: center;
+    }
+    body.about #hero h1 {
+        font-size: min(104px, 9vh);
+    }
+    body.about #hero p {
+        font-size: min(25px, 3vh);
+    }
+
+    /* why section fills all remaining space, content spread to fill it */
+    body.about .why {
+        flex: 1 1 0;
+        min-height: 0;
+        padding: 2vh 4vw 2.5vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+    }
+
+    body.about .why__title {
+        margin: 0;
+        font-size: min(72px, 6.5vh);
+    }
+
+    body.about .why__grid {
+        gap: 1.8vw;
+        max-width: none;
+    }
+
+    body.about .feature {
+        padding: 3vh 1.5vw 3.5vh;
+    }
+
+    body.about .feature__icon {
+        width: min(100px, 9vh);
+        height: min(100px, 9vh);
+        margin-bottom: 1.5vh;
+    }
+
+    body.about .feature__title {
+        margin-bottom: 1vh;
+        font-size: min(22px, 2.3vh);
+    }
+
+    body.about .feature__text {
+        font-size: min(18px, 2vh);
+        line-height: 1.5;
+    }
+}
